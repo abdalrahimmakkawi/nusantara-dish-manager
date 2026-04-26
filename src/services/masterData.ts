@@ -1,5 +1,19 @@
+// ============================================
+// MASTER DATA - SAMPLE RECIPES
+// ============================================
+// This file contains sample Indonesian food recipes used for seeding the database.
+// These are used when the user clicks "Seed Sample Dishes" in the Import/Export section.
+// TO MODIFY: Add, remove, or edit these sample recipes as needed
+
 import { DishCategory } from '../types';
 
+// ============================================
+// MASTER RECIPES ARRAY
+// ============================================
+// Array of 11 authentic Indonesian recipes covering all 8 food categories.
+// Each recipe follows the Dish interface structure (minus id, userId, timestamps).
+// Prices are in Indonesian Rupiah (IDR).
+// TO MODIFY: Add more recipes or update existing ones
 export const MASTER_RECIPES = [
   { dishId: 'R001', title: 'Ayam Woku Manado', titleCleaned: 'ayam woku manado', category: DishCategory.AYAM, ingredients: '1 Ekor Ayam Kampung--2 Buah Jeruk Nipis--2 Sdm Garam--3 Ruas Kunyit--7 Bawang Merah--7 Bawang Putih--10 Cabe Merah--10 Cabe Rawit Merah--3 Butir Kemiri--2 Batang Sereh--2 Lembar Daun Salam--2 Ikat Daun Kemangi--Penyedap Rasa--1 1/2 Gelas Air', ingredientsCleaned: 'ayam kampung potong, jeruk nipis, garam, kunyit, bawang merah, bawang putih, cabe merah, cabe rawit merah, kemiri, serai, daun salam, daun kemangi, penyedap, air', totalIngredients: 14, steps: '1) Cuci bersih ayam dan tiriskan. Lalu peras jeruk nipis dan beri garam. 2) Goreng ayam setengah matang. 3) Haluskan bumbu menggunakan blender. 4) Tumis bumbu hingga berubah warna. 5) Masukkan ayam, tuangkan air. 6) Setelah mendidih, masukkan daun kemangi. Masak 10 menit.', totalSteps: 7, loves: 1, sourceUrl: 'https://cookpad.com/id/resep/4473027-ayam-woku-manado', price: 45000, photoUrl: '' },
   { dishId: 'R002', title: 'Ayam Goreng Tulang Lunak', titleCleaned: 'ayam goreng tulang lunak', category: DishCategory.AYAM, ingredients: '1 kg ayam--2 batang serai--4 lembar daun jeruk--7 butir bawang putih--1 sdm ketumbar--3 ruas jari Laos--3 ruas jari kunyit--2 butir kemiri--Garam--Air--Minyak goreng', ingredientsCleaned: 'ayam dipotong, serai, daun jeruk, bawang putih, ketumbar, laos, kunyit, kemiri, garam, air, minyak goreng', totalIngredients: 11, steps: '1) Haluskan bumbu. 2) Campurkan bumbu halus dengan ayam. 3) Tambahkan air, masukkan serai dan daun jeruk. Presto 45 menit. 4) Goreng ayam hingga kecoklatan. 5) Sajikan hangat.', totalSteps: 5, loves: 1, sourceUrl: 'https://cookpad.com/id/resep/4471956-ayam-goreng-tulang-lunak', price: 40000, photoUrl: '' },
@@ -14,6 +28,13 @@ export const MASTER_RECIPES = [
   { dishId: 'R011', title: 'Sate Kambing', titleCleaned: 'sate kambing', category: DishCategory.KAMBING, ingredients: '500 gr daging kambing--3 sdm kecap manis--2 siung bawang putih--1 sdm minyak goreng--Garam--10 buah cabai rawit--5 butir bawang merah--2 sdm kecap manis', ingredientsCleaned: 'daging kambing, kecap manis, bawang putih, minyak goreng, garam, cabai rawit, bawang merah', totalIngredients: 7, steps: '1) Potong daging kambing dadu. 2) Campurkan bumbu perendam. 3) Marinasi 30 menit. 4) Tusuk daging. 5) Bakar sate sambil dioles bumbu. 6) Sajikan dengan sambal kecap.', totalSteps: 6, loves: 6, sourceUrl: 'https://cookpad.com/id/resep/sate-kambing', price: 70000, photoUrl: '' },
 ];
 
+// ============================================
+// CATEGORY MAPPING HELPER
+// ============================================
+// Maps a string category name to the DishCategory enum.
+// Used when importing from CSV files where categories are plain strings.
+// Returns 'ayam' as default if category is not recognized.
+// TO MODIFY: Add more category mappings if you expand the categories
 export const mapCategoryToType = (category: string): DishCategory => {
   const cat = category.toLowerCase().trim();
   if (cat === 'ayam') return DishCategory.AYAM;
@@ -24,5 +45,5 @@ export const mapCategoryToType = (category: string): DishCategory => {
   if (cat === 'telur') return DishCategory.TELUR;
   if (cat === 'tempe') return DishCategory.TEMPE;
   if (cat === 'udang') return DishCategory.UDANG;
-  return DishCategory.AYAM;
+  return DishCategory.AYAM; // Default fallback
 };

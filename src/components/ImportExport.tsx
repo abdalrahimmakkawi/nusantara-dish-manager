@@ -1,13 +1,35 @@
+// ============================================
+// IMPORT/EXPORT COMPONENT
+// ============================================
+// This component handles data import and export operations:
+// - Import dishes from CSV files
+// - Seed sample Indonesian recipes
+// - Export dishes to CSV (future feature)
+// TO MODIFY: Add export functionality or change file format
+
 import React, { useState } from 'react';
 import { Upload, FileText, CheckCircle2, AlertCircle, Info, UtensilsCrossed, Plus } from 'lucide-react';
 import { dishService } from '../services/dishService';
 import { DishCategory } from '../types';
 import { mapCategoryToType } from '../services/masterData';
 
+// ============================================
+// STATE MANAGEMENT
+// ============================================
+// isImporting: True while importing from file
+// importStatus: Success or error message to display
+// TO MODIFY: Add more state for export functionality
 export function ImportExport() {
   const [isImporting, setIsImporting] = useState(false);
   const [importStatus, setImportStatus] = useState<{ success: boolean; message: string } | null>(null);
 
+  // ============================================
+  // FILE IMPORT HANDLER
+  // ============================================
+  // Reads a CSV file and imports dishes.
+  // Expected CSV format: Indonesian Food Recipes CSV format
+  // Uses dishService.importDishes to batch insert to Supabase.
+  // TO MODIFY: Change CSV format or add validation
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;

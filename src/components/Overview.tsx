@@ -1,3 +1,14 @@
+// ============================================
+// OVERVIEW COMPONENT
+// ============================================
+// This component displays a dashboard overview with statistics:
+// - Total number of dishes
+// - Total inventory value (in IDR)
+// - Average dish price
+// - Category distribution
+// Uses StatCard and GlowCard for visual display.
+// TO MODIFY: Add more statistics or change the layout
+
 import React from 'react';
 import { ShoppingBag, TrendingUp, Users, Target, ArrowUpRight, ArrowDownRight, ChefHat } from 'lucide-react';
 import { Dish, DishCategory, DISH_CATEGORY_LABELS } from '../types';
@@ -7,11 +18,23 @@ import { Card, CardHeader, CardTitle, CardContent } from './ui/card';
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
 import { ScrollArea } from './ui/scroll-area';
 
+// ============================================
+// OVERVIEW PROPS
+// ============================================
+// dishes: Array of dishes to calculate statistics from
 interface OverviewProps {
   dishes: Dish[];
 }
 
 export function Overview({ dishes }: OverviewProps) {
+  // ============================================
+  // STATISTICS CALCULATIONS
+  // ============================================
+  // totalDishes: Count of all dishes
+  // totalValue: Sum of all dish prices (in IDR)
+  // avgPrice: Average price per dish
+  // categoryCounts: Count of dishes per category
+  // TO MODIFY: Add more statistics (e.g., most expensive, newest)
   const categoryCounts = dishes.reduce((acc, dish) => {
     acc[dish.category] = (acc[dish.category] || 0) + 1;
     return acc;

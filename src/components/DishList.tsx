@@ -1,3 +1,14 @@
+// ============================================
+// DISH LIST COMPONENT
+// ============================================
+// This component displays a list of dishes with:
+// - Search functionality
+// - Category filtering
+// - Sorting options
+// - Edit and delete actions
+// - Recipe detail modal
+// TO MODIFY: Add more filtering options or change the display layout
+
 import React, { useState } from 'react';
 import { 
   Search, 
@@ -17,6 +28,12 @@ import { Dish, DishCategory, DISH_CATEGORY_LABELS } from '../types';
 import { dishService } from '../services/dishService';
 import { motion, AnimatePresence } from 'motion/react';
 
+// ============================================
+// CATEGORY COLORS
+// ============================================
+// Mapping of dish categories to their respective colors
+// Used for category badges in the UI
+// TO MODIFY: Change the color scheme or add more categories
 const CATEGORY_COLORS: Record<DishCategory, string> = {
   [DishCategory.AYAM]: 'bg-amber-100 text-amber-700',
   [DishCategory.IKAN]: 'bg-blue-100 text-blue-700',
@@ -28,16 +45,34 @@ const CATEGORY_COLORS: Record<DishCategory, string> = {
   [DishCategory.UDANG]: 'bg-pink-100 text-pink-700',
 };
 
+// ============================================
+// DISHLIST PROPS
+// ============================================
+// Props for the DishList component
+// TO MODIFY: Add more props for customization
 interface DishListProps {
-  dishes: Dish[];
-  onEdit: (dish: Dish) => void;
+  dishes: Dish[];           // Array of dishes to display
+  onEdit: (dish: Dish) => void;  // Callback when edit is clicked
 }
 
 export function DishList({ dishes, onEdit }: DishListProps) {
+  // ============================================
+  // STATE MANAGEMENT
+  // ============================================
+  // searchTerm: Text to search for in dish titles
+  // sortOrder: Sort direction (asc or desc)
+  // selectedRecipe: Dish currently shown in detail modal
+  // TO MODIFY: Add more filter or sort options
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [selectedRecipe, setSelectedRecipe] = useState<Dish | null>(null);
 
+  // ============================================
+  // FILTER AND SORT LOGIC
+  // ============================================
+  // Filters dishes by search term (title, dishId, category)
+  // Sorts dishes by price based on sort order
+  // TO MODIFY: Add more filtering criteria or sort fields
   const filteredDishes = dishes
     .filter(dish => 
       dish.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
@@ -49,6 +84,12 @@ export function DishList({ dishes, onEdit }: DishListProps) {
       return b.price - a.price;
     });
 
+  // ============================================
+  // DELETE HANDLER
+  // ============================================
+  // Deletes a dish after user confirmation.
+  // Uses the dishService to delete from Supabase.
+  // TO MODIFY: Add confirmation dialog or soft delete
   const handleDelete = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this dish?')) {
       await dishService.deleteDish(id);

@@ -1,14 +1,38 @@
+// ============================================
+// LOGIN COMPONENT
+// ============================================
+// This component handles user authentication.
+// It provides two login methods:
+// 1. Google OAuth (via Supabase)
+// 2. Email/Password (via Supabase)
+// TO MODIFY: Add more auth providers (Facebook, GitHub, etc.)
+
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Utensils, LogIn, ChevronRight, Check, Mail, Lock } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export function Login() {
+  // ============================================
+  // STATE MANAGEMENT
+  // ============================================
+  // email: User's email address for email/password login
+  // password: User's password for email/password login
+  // loading: True while authentication is in progress
+  // useEmail: Toggle between Google login and email/password login
+  // TO MODIFY: Add more state for remember me, forgot password, etc.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [useEmail, setUseEmail] = useState(false);
 
+  // ============================================
+  // GOOGLE OAUTH LOGIN
+  // ============================================
+  // Initiates Google OAuth login via Supabase.
+  // Redirects to Google sign-in page, then back to app.
+  // The redirectTo ensures user returns to the correct URL after auth.
+  // TO MODIFY: Add additional OAuth providers
   const handleGoogleLogin = async () => {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
@@ -23,6 +47,13 @@ export function Login() {
     }
   };
 
+  // ============================================
+  // EMAIL/PASSWORD LOGIN
+  // ============================================
+  // Authenticates user with email and password.
+  // Uses Supabase's signInWithPassword method.
+  // Shows alert on failure for user feedback.
+  // TO MODIFY: Add form validation before submission
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -40,6 +71,12 @@ export function Login() {
     }
   };
 
+  // ============================================
+  // EMAIL/PASSWORD SIGN UP
+  // ============================================
+  // Creates a new user account with email and password.
+  // User may need to confirm email depending on Supabase settings.
+  // TO MODIFY: Add email confirmation handling
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -58,6 +95,12 @@ export function Login() {
     }
   };
 
+  // ============================================
+  // APP FEATURES LIST
+  // ============================================
+  // Displayed on the left side of the login screen
+  // Shows key features of the application
+  // TO MODIFY: Update feature descriptions
   const perks = [
     'Secure inventory management',
     'Real-time data synchronization',
@@ -65,9 +108,17 @@ export function Login() {
     'Advanced search & sorting'
   ];
 
+  // ============================================
+  // LOGIN UI RENDER
+  // ============================================
+  // Two-column layout:
+  // - Left: App branding and features
+  // - Right: Login form (Google or Email/Password)
+  // TO MODIFY: Change the layout or add more branding elements
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 bg-white rounded-[32px] shadow-2xl overflow-hidden">
+        {/* Left side: Branding and features */}
         <div className="bg-gradient-to-br from-slate-900 to-slate-800 p-12 flex flex-col justify-center">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
@@ -96,12 +147,15 @@ export function Login() {
           </div>
         </div>
 
+        {/* Right side: Login form */}
         <div className="p-12 flex flex-col justify-center">
           <h2 className="text-2xl font-bold text-slate-900 mb-2">Welcome Back</h2>
           <p className="text-slate-500 mb-8">Sign in to access your dish inventory</p>
 
+          {/* Toggle between Google login and Email/Password login */}
           {!useEmail ? (
             <>
+              {/* Google OAuth login button */}
               <button
                 onClick={handleGoogleLogin}
                 className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-white border border-slate-200 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 transition-all shadow-sm mb-4"
@@ -115,6 +169,7 @@ export function Login() {
                 Sign in with Google
               </button>
 
+              {/* Divider */}
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-200" />
@@ -124,6 +179,7 @@ export function Login() {
                 </div>
               </div>
 
+              {/* Switch to email/password login */}
               <button
                 onClick={() => setUseEmail(true)}
                 className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-700 font-semibold hover:bg-slate-200 transition-all"
@@ -134,6 +190,7 @@ export function Login() {
             </>
           ) : (
             <>
+              {/* Email/Password login form */}
               <form onSubmit={handleEmailLogin} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-2">Email</label>
@@ -182,6 +239,7 @@ export function Login() {
                 </div>
               </form>
 
+              {/* Back to Google login */}
               <button
                 onClick={() => setUseEmail(false)}
                 className="w-full mt-4 text-sm text-slate-500 hover:text-slate-700 transition-colors"

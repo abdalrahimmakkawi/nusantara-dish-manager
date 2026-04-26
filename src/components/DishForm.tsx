@@ -1,3 +1,18 @@
+// ============================================
+// DISH FORM COMPONENT
+// ============================================
+// This component is a modal form for adding or editing dishes.
+// It contains fields for:
+// - Dish ID
+// - Title
+// - Category (Indonesian food types)
+// - Price (IDR)
+// - Ingredients (raw and cleaned)
+// - Cooking steps
+// - Source URL
+// - Photo URL
+// TO MODIFY: Add more fields or change validation
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Upload, Plus } from 'lucide-react';
@@ -5,12 +20,19 @@ import { Dish, DishCategory, DISH_CATEGORY_LABELS } from '../types';
 import { dishService } from '../services/dishService';
 
 interface DishFormProps {
-  isOpen: boolean;
-  onClose: () => void;
-  editingDish: Dish | null;
+  isOpen: boolean;              // Whether the modal is open
+  onClose: () => void;         // Callback to close the modal
+  editingDish: Dish | null;    // Dish being edited (null for new dish)
 }
 
 export function DishForm({ isOpen, onClose, editingDish }: DishFormProps) {
+  // ============================================
+  // FORM DATA STATE
+  // ============================================
+  // Contains all form field values.
+  // When editing, populated with existing dish data.
+  // When adding new, starts with default values.
+  // TO MODIFY: Add more fields or change defaults
   const [formData, setFormData] = useState({
     dishId: '',
     title: '',
@@ -25,6 +47,12 @@ export function DishForm({ isOpen, onClose, editingDish }: DishFormProps) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // ============================================
+  // POPULATE FORM ON EDIT
+  // ============================================
+  // When editingDish changes, populate form with dish data.
+  // When modal opens with no dish, reset to empty form.
+  // TO MODIFY: Add data transformation if needed
   useEffect(() => {
     if (editingDish) {
       setFormData({
@@ -53,6 +81,13 @@ export function DishForm({ isOpen, onClose, editingDish }: DishFormProps) {
     }
   }, [editingDish, isOpen]);
 
+  // ============================================
+  // FORM SUBMIT HANDLER
+  // ============================================
+  // Validates and submits the form.
+  // Calls updateDish if editing, addDish if adding new.
+  // Closes modal on success, shows alert on error.
+  // TO MODIFY: Add form validation before submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);

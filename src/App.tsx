@@ -1,3 +1,14 @@
+// ============================================
+// MAIN APP COMPONENT
+// ============================================
+// This is the root component of the application.
+// It manages:
+// - User authentication state
+// - Active tab/page navigation
+// - Dish data fetching via real-time subscription
+// - Modal state for adding/editing dishes
+// TO MODIFY: Add new tabs/pages or change the default active tab
+
 import React, { useState, useEffect } from 'react';
 import { supabase } from './lib/supabase';
 import { Login } from './components/Login';
@@ -13,6 +24,16 @@ import { Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
+  // ============================================
+  // STATE MANAGEMENT
+  // ============================================
+  // user: Currently authenticated user (null if not logged in)
+  // loading: True while checking authentication status
+  // activeTab: Which page/tab is currently displayed
+  // dishes: Array of dishes fetched from database
+  // isFormOpen: Whether the add/edit dish modal is open
+  // editingDish: The dish being edited (null if adding new dish)
+  // TO MODIFY: Add more state variables as needed for new features
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
@@ -20,27 +41,52 @@ export default function App() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingDish, setEditingDish] = useState<Dish | null>(null);
 
+  // ============================================
+  // AUTHENTICATION STATE EFFECT
+  // ============================================
+  // Checks if user is already logged in when app loads.
+  // Listens for auth state changes (login/logout).
+  // This ensures the UI updates immediately when user logs in or out.
+  // TO MODIFY: Add additional auth-related logic if needed
   useEffect(() => {
+    // Get current session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       setLoading(false);
     });
 
+    // Listen for auth state changes (login, logout, token refresh)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
 
+    // Cleanup subscription when component unmounts
     return () => subscription.unsubscribe();
   }, []);
 
+  // ============================================
+  // DISH DATA SUBSCRIPTION EFFECT
+  // ============================================
+  // Subscribes to real-time updates for the user's dishes.
+  // When user logs in, it starts listening for dish changes.
+  // When user logs out, it clears the dishes array.
+  // TO MODIFY: Add filtering or sorting logic here
   useEffect(() => {
     if (user) {
+      // Subscribe to real-time dish updates for this user
       const unsubscribe = dishService.subscribeToDishes(setDishes);
       return () => unsubscribe();
     }
+    // Clear dishes when user logs out
     setDishes([]);
   }, [user]);
 
+  // ============================================
+  // EVENT HANDLERS
+  // ============================================
+  // handleEdit: Opens the form modal with the selected dish for editing
+  // handleAddNew: Opens the form modal with empty state for adding a new dish
+  // TO MODIFY: Add additional handlers for other actions
   const handleEdit = (dish: Dish) => {
     setEditingDish(dish);
     setIsFormOpen(true);
@@ -51,6 +97,11 @@ export default function App() {
     setIsFormOpen(true);
   };
 
+  // ============================================
+  // LOADING STATE
+  // ============================================
+  // Shows a loading spinner while checking authentication
+  // TO MODIFY: Customize the loading UI
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
@@ -60,19 +111,38 @@ export default function App() {
     );
   }
 
+  // ============================================
+  // LOGIN SCREEN
+  // ============================================
+  // If no user is logged in, show the Login component
+  // TO MODIFY: Add a different login screen or redirect
   if (!user) {
     return <Login />;
   }
 
+  // ============================================
+  // MAIN APP UI
+  // ============================================
+  // Renders the main app layout with:
+  // - Sidebar navigation
+  // - Top bar with page title
+  // - Content area based on active tab
+  // - Dish form modal (when open)
+  // TO MODIFY: Change the layout or add new sections
   return (
     <div className="flex h-screen w-screen bg-background overflow-hidden font-sans">
+      {/* Navigation sidebar */}
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
       
+      {/* Main content area */}
       <main className="flex-1 flex flex-col min-w-0">
+        {/* Top navigation bar with page title */}
         <TopBar title={activeTab === 'overview' ? 'Overview' : activeTab === 'inventory' ? 'Inventory' : activeTab === 'search' ? 'Search & Sort' : 'Data Management'} />
         
+        {/* Scrollable content area */}
         <div className="flex-1 overflow-y-auto p-8 perspective-[1000px]">
           <div className="max-w-7xl mx-auto">
+            {/* Page header with title and action button */}
             <header className="flex items-center justify-between mb-10">
               <div>
                 <motion.h2 
