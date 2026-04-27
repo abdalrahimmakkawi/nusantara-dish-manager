@@ -1,8 +1,15 @@
 // ============================================
-// DISH SERVICE - DATABASE OPERATIONS
+// DISH SERVICE
 // ============================================
-// This file handles all CRUD (Create, Read, Update, Delete) operations for dishes.
-// It communicates with Supabase PostgreSQL database using the Supabase client.
+// This service handles all dish-related operations with Supabase.
+// It provides CRUD operations for dishes and real-time subscriptions.
+//
+// TO CHANGE PRICES OR NAMES OF ITEMS:
+// 1. Use the updateDish() function (line ~60) to modify existing dishes
+// 2. Or edit directly in the database via Supabase Dashboard
+// 3. Or use the DishForm component in the web UI to edit items
+//
+// TO MODIFY: Add more service methods or change the database table name.
 // This is a service layer - components don't directly talk to the database, they use this service.
 
 import { supabase } from '../lib/supabase';
@@ -165,6 +172,13 @@ export const dishService = {
   // ============================================
   // Updates an existing dish by its ID.
   // Only updates the fields provided in the updates object (partial update).
+  //
+  // TEACHER NOTE: This is where price/name changes happen!
+  // When a user clicks "Edit" in the web UI and changes a price,
+  // this function is called with the new price in the 'updates' object.
+  // The function then sends the update to Supabase database.
+  // Because of real-time subscription, the UI updates automatically.
+  //
   // TO MODIFY: Add validation or permission checks
   async updateDish(id: string, updates: Partial<Omit<Dish, 'id' | 'userId' | 'createdAt' | 'updatedAt'>>) {
     try {

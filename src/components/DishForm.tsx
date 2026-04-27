@@ -11,6 +11,12 @@
 // - Cooking steps
 // - Source URL
 // - Photo URL
+//
+// TEACHER NOTE: This is the form users see when they click "Edit" or "Add New"
+// When editing, the form is pre-filled with existing dish data.
+// When the user changes the price or name and clicks "Save",
+// the handleSubmit function calls dishService.updateDish() to save changes.
+//
 // TO MODIFY: Add more fields or change validation
 
 import React, { useState, useEffect } from 'react';
